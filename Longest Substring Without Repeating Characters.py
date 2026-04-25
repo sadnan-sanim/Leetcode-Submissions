@@ -1,34 +1,23 @@
 class Solution(object):
     def lengthOfLongestSubstring(self, s):
-        """
-        :type s: str
-        :rtype: int
-        """
-        visited=[]
-        answer=[]
-        flag=True
-        count=1
-        if s=="":
+        visited = []
+        answer = []
+        if s == "":
             return 0
-        elif len(s)==1:
+        elif len(s) == 1:
             return 1
         else:
-            for i in range(0,len(s)):
+            for i in range(0, len(s)):
                 if s[i] not in visited:
                     visited.append(s[i])
                 else:
-                    
-                    temp=len(visited)
-                    visited=[]
+                    idx = visited.index(s[i])
+                    visited = visited[idx + 1:] 
                     visited.append(s[i])
-                    count=count-temp
-                    
-                answer.append(count)
-                count+=1
 
-            print(answer)
-            print(visited)
-            return (max(answer))
+                answer.append(len(visited))
+
+            return max(answer)
         
         
                 
